@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kenali Diri, Tumbuh Lebih Baik. Masuk ke RuangTumbuh dengan Google untuk menyimpan progres pengembangan dirimu." />
+  <title>RuangTumbuh — Kenali Diri, Tumbuh Lebih Baik</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+    try {
+      if (!sessionStorage.getItem("ruangtumbuh_opening_seen_v1")) {
+        document.documentElement.classList.add("rt-opening");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/opening.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body class="login-page">
+  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Pembuka RuangTumbuh" aria-hidden="true">
+    <button class="opening-skip" id="openingSkip" type="button">Lewati</button>
+    <div class="opening-inner">
+      <div class="opening-logo">
+        <img src="assets/logo.jpeg" alt="Logo RuangTumbuh" width="98" height="98" />
+      </div>
+      <h1>RuangTumbuh</h1>
+      <p>Kenali Diri, Tumbuh Lebih Baik.</p>
+      <div class="opening-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div id="app-header"></div>
+
+  <main class="login-wrap">
+    <div class="login-card" id="loginRoot"></div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/opening.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Perkembangan Saya di RuangTumbuh: jurnal refleksi, tujuan pribadi, perjalanan tumbuh, dan riwayat aktivitas." />
+  <title>Perkembangan Saya — RuangTumbuh</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/guard.js"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">📈 Perkembangan Saya</span>
+        <h1>Refleksikan perjalananmu</h1>
+        <p>Jurnal bersifat pribadi dan tidak ditampilkan kepada pengguna lain. Gunakan halaman ini untuk mencatat refleksi, menetapkan tujuan, dan melihat perkembanganmu.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px">
+      <div class="container">
+        <div id="growthLevel" style="margin-bottom:26px"></div>
+
+        <div class="tabs" id="growthTabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="jurnal" role="tab">📝 Jurnal</button>
+          <button type="button" class="tab-btn" data-tab="tujuan" role="tab">🎯 Tujuan</button>
+          <button type="button" class="tab-btn" data-tab="perjalanan" role="tab">🌱 Perjalanan</button>
+          <button type="button" class="tab-btn" data-tab="riwayat" role="tab">🕘 Riwayat</button>
+        </div>
+
+        <!-- JURNAL -->
+        <div class="tab-panel active" id="panel-jurnal">
+          <div class="journal-layout">
+            <div class="card" id="growthJournalForm"></div>
+            <div>
+              <div class="section-head left" style="margin-bottom:16px">
+                <h2 style="font-size:1.3rem">Catatanmu</h2>
+              </div>
+              <div class="journal-entries" id="growthJournalEntries"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TUJUAN -->
+        <div class="tab-panel" id="panel-tujuan">
+          <div class="card">
+            <h3 style="font-size:1.15rem;margin-bottom:4px">Tujuan pribadiku</h3>
+            <p class="muted" style="font-size:.9rem;margin-bottom:18px">Tetapkan tujuan kecil yang realistis. Tidak harus banyak — satu langkah jelas lebih baik.</p>
+            <div class="goal-form">
+              <input id="goalInput" type="text" maxlength="120" placeholder="Contoh: Membaca 10 menit setiap hari" />
+              <button type="button" class="btn btn-primary" id="addGoal">Tambah Tujuan</button>
+            </div>
+            <div class="goal-list" id="goalList"></div>
+          </div>
+        </div>
+
+        <!-- PERJALANAN -->
+        <div class="tab-panel" id="panel-perjalanan">
+          <div class="summary-grid" id="growthStats" style="margin-bottom:24px"></div>
+          <div class="journal-layout">
+            <div class="card">
+              <h3 style="font-size:1.1rem;margin-bottom:16px">Progres Tema</h3>
+              <div id="growthModules"></div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:1.1rem;margin-bottom:16px">Pencapaian</h3>
+              <div id="growthAchievements"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIWAYAT -->
+        <div class="tab-panel" id="panel-riwayat">
+          <div class="card">
+            <h3 style="font-size:1.1rem;margin-bottom:16px">Riwayat Aktivitas</h3>
+            <div id="growthTimeline"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px">
+          <a class="link-more" href="achievement.html">Lihat semua pencapaian &#8594;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/perkembangan.js"></script>
+</body>
+</html>
