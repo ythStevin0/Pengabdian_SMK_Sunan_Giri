@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RuangTumbuh — platform pengembangan diri untuk mengenali potensi, mengembangkan kemampuan, dan mengevaluasi perkembangan melalui pembelajaran interaktif." />
+  <title>RuangTumbuh — Kenali Diri, Tumbuh Lebih Baik.</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/guard.js"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">🌱 Platform Pengembangan Diri</span>
+          <h1 class="hero-title">Kenali Dirimu, <span class="gradient-text">Tumbuh Lebih Baik.</span></h1>
+          <p class="hero-sub">
+            Perjalanan menjadi pribadi yang lebih baik dimulai dari mengenal diri sendiri.
+            Temukan potensimu, kembangkan kemampuan, dan refleksikan perkembanganmu melalui
+            pembelajaran yang ringan dan bermakna.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="materi.html">Mulai Perjalanan &#8594;</a>
+            <a class="btn btn-ghost" href="self-discovery.html">Kenali Dirimu</a>
+          </div>
+          <div class="hero-meta">
+            <div class="m">📚 <span><b>5</b> tema pembelajaran</span></div>
+            <div class="m">🌱 <span><b>3</b> pilar pertumbuhan</span></div>
+            <div class="m">🎯 <span><b>Gratis</b> &amp; fleksibel</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="pv-card">
+            <h4>Perjalanan Tumbuhmu</h4>
+            <div class="pv-sub">Tiga pilar yang saling terhubung</div>
+            <div class="pv-step"><span class="pv-num">🌱</span><div><b>Kenali Diri</b><span>Minat, potensi, kebiasaan</span></div></div>
+            <div class="pv-step"><span class="pv-num">📚</span><div><b>Kembangkan Diri</b><span>Materi, latihan, tantangan</span></div></div>
+            <div class="pv-step"><span class="pv-num">📈</span><div><b>Evaluasi Diri</b><span>Jurnal, tujuan, perjalanan</span></div></div>
+          </div>
+          <div class="float-chip c1"><span class="fi">🌱</span> Potensi</div>
+          <div class="float-chip c2"><span class="fi">💡</span> Kebiasaan</div>
+          <div class="float-chip c3"><span class="fi">🎯</span> Tujuan</div>
+          <div class="float-chip c4"><span class="fi">📝</span> Refleksi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GREETING / DASHBOARD -->
+    <section class="section-tight">
+      <div class="container">
+        <div id="welcomeRoot"></div>
+      </div>
+    </section>
+
+    <!-- THREE PILLARS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Tiga Pilar</span>
+          <h2>Perjalanan yang saling terhubung</h2>
+          <p>Kenali Diri → Kembangkan Diri → Evaluasi Diri, lalu kembali mengenali diri dengan pemahaman yang lebih baik.</p>
+        </div>
+        <div class="pillar-grid">
+          <a class="pillar-card reveal" href="self-discovery.html">
+            <span class="pillar-step">PILAR 1</span>
+            <div class="pillar-icon">🌱</div>
+            <h3>Kenali Diri</h3>
+            <p>Mulai memahami minat, potensi, kelebihan, dan kebiasaan dirimu melalui refleksi sederhana.</p>
+            <span class="pillar-link">Mulai Kenali Diri &#8594;</span>
+          </a>
+          <a class="pillar-card reveal" href="materi.html">
+            <span class="pillar-step">PILAR 2</span>
+            <div class="pillar-icon">📚</div>
+            <h3>Kembangkan Diri</h3>
+            <p>Pelajari lima tema pengembangan diri dan coba kemampuanmu melalui latihan yang praktis.</p>
+            <span class="pillar-link">Jelajahi Materi &#8594;</span>
+          </a>
+          <a class="pillar-card reveal" href="perkembangan.html">
+            <span class="pillar-step">PILAR 3</span>
+            <div class="pillar-icon">📈</div>
+            <h3>Evaluasi Diri</h3>
+            <p>Lihat perkembanganmu, tulis refleksi, tetapkan tujuan, dan refleksikan perjalananmu.</p>
+            <span class="pillar-link">Lihat Perkembangan &#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATION + CONTINUE -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head left reveal" style="margin-bottom:24px">
+          <span class="eyebrow">Hari Ini</span>
+          <h2>Langkah kecil untukmu</h2>
+          <p>Satu aktivitas sederhana dan satu materi yang bisa kamu lanjutkan.</p>
+        </div>
+        <div class="dash-cols" id="dashCols"></div>
+      </div>
+    </section>
+
+    <!-- PROGRESS SUMMARY -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div id="summaryRoot"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Siap Menjadi Pribadi yang Lebih Baik?</h2>
+          <p>Mulai dari satu langkah kecil hari ini. Kenali dirimu, kembangkan potensimu, dan refleksikan perjalananmu.</p>
+          <div class="hero-actions">
+            <a class="btn btn-ghost" href="materi.html">Mulai Belajar</a>
+            <a class="btn btn-ghost" href="self-discovery.html">Kenali Dirimu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
