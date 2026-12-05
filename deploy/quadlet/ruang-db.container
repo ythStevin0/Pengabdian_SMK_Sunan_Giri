@@ -1,0 +1,18 @@
+[Unit]
+Description=RuangTumbuh PostgreSQL
+
+[Container]
+ContainerName=ruang-db
+Image=docker.io/library/postgres:18-alpine
+Network=ruang.network
+Volume=ruang-pgdata.volume:/var/lib/postgresql
+Volume=%h/ruangtumbuh/deploy/db/init:/docker-entrypoint-initdb.d:ro,Z
+Environment=POSTGRES_DB=ruangtumbuh
+Secret=pg_password,type=env,target=POSTGRES_PASSWORD
+Secret=app_db_password,type=env,target=APP_DB_PASSWORD
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

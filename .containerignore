@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+*.log
+coverage
+playwright-report
+test-results
+uploads
+Rencana Pengembangan RuangTumbuh.md
+Modul_Pelatihan_Website_Edukasi.md

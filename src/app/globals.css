@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #f5f7f2;
+  --surface: #ffffff;
+  --ink: #17241e;
+  --muted: #5c6f65;
+  --line: #dfe6dc;
+}
+
+.dark {
+  --canvas: #0e1712;
+  --surface: #14211a;
+  --ink: #e7f0e8;
+  --muted: #9db2a4;
+  --line: #26382d;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --color-leaf-50: #eef7ee;
+  --color-leaf-100: #d7efd7;
+  --color-leaf-200: #b2dfb3;
+  --color-leaf-300: #84c987;
+  --color-leaf-400: #55ad5b;
+  --color-leaf-500: #358f3e;
+  --color-leaf-600: #247230;
+  --color-leaf-700: #1d5b29;
+  --color-leaf-800: #194924;
+  --color-leaf-900: #153c20;
+
+  --color-sun-50: #fdf8e7;
+  --color-sun-100: #fbeec2;
+  --color-sun-200: #f7dc8a;
+  --color-sun-300: #f2c44c;
+  --color-sun-400: #ecad24;
+  --color-sun-500: #d98f12;
+  --color-sun-600: #b96b0c;
+  --color-sun-700: #944d0e;
+
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-display: "Segoe UI Semibold", "Segoe UI", ui-sans-serif, system-ui,
+    sans-serif;
+  --radius-xl: 1rem;
+  --shadow-soft: 0 18px 45px -30px rgba(23, 36, 30, 0.55);
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased selection:bg-leaf-200 selection:text-leaf-900;
+  }
+
+  :focus-visible {
+    @apply outline-[3px] outline-offset-2 outline-sun-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

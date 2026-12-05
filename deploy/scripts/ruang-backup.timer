@@ -1,0 +1,9 @@
+[Unit]
+Description=Jalankan backup RuangTumbuh setiap hari
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
