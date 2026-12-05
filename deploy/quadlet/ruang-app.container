@@ -1,0 +1,20 @@
+[Unit]
+Description=RuangTumbuh Web
+Requires=ruang-db.service
+After=ruang-db.service
+
+[Container]
+ContainerName=ruang-app
+Image=localhost/ruangtumbuh:latest
+Network=ruang.network
+Volume=ruang-uploads.volume:/app/uploads
+EnvironmentFile=%h/ruangtumbuh/app.env
+Secret=database_url,type=env,target=DATABASE_URL
+Secret=auth_secret,type=env,target=BETTER_AUTH_SECRET
+Secret=google_secret,type=env,target=GOOGLE_CLIENT_SECRET
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

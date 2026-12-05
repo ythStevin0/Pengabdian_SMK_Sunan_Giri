@@ -1,0 +1,6 @@
+[Unit]
+Description=Backup harian RuangTumbuh
+
+[Service]
+Type=oneshot
+ExecStart=%h/ruangtumbuh/deploy/scripts/backup.sh
