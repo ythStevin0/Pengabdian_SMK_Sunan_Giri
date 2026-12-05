@@ -28,7 +28,7 @@ export function LoginForm({
     setError(null);
     setLoading(true);
 
-    const { error: signInError } = await authClient.signIn.email({
+    const { data, error: signInError } = await authClient.signIn.email({
       email: email.trim(),
       password,
     });
@@ -43,7 +43,11 @@ export function LoginForm({
       return;
     }
 
-    router.push(next ?? "/dashboard");
+    const role = (data?.user as { role?: string } | undefined)?.role;
+    const defaultHome =
+      role === "admin" ? "/admin" : role === "guru" ? "/guru" : "/dashboard";
+
+    router.push(next ?? defaultHome);
     router.refresh();
   }
 
