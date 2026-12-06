@@ -45,8 +45,7 @@ export function LoginForm({
     }
 
     const role = (data?.user as { role?: string } | undefined)?.role;
-    const defaultHome =
-      role === "admin" ? "/admin" : role === "guru" ? "/guru" : "/dashboard";
+    const defaultHome = role === "admin" ? "/admin" : "/dashboard";
 
     router.push(next ?? defaultHome);
     router.refresh();

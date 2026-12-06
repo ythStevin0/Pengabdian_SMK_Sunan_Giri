@@ -14,33 +14,25 @@ import {
 } from "@/db/schema";
 import { finalGrade, nGain } from "@/features/learning/grading";
 
-export async function listTeacherClasses(teacherId: string, isAdmin: boolean) {
-  const base = db
+export async function listAllClassesForAdmin() {
+  return db
     .select({
       id: classes.id,
       name: classes.name,
       code: classes.code,
       description: classes.description,
       academicYear: classes.academicYear,
-      teacherName: user.name,
       studentCount: sql<number>`count(distinct ${enrollments.studentId})::int`,
       meetingCount: sql<number>`count(distinct ${meetings.id})::int`,
     })
     .from(classes)
-    .leftJoin(user, eq(classes.teacherId, user.id))
     .leftJoin(enrollments, eq(enrollments.classId, classes.id))
-    .leftJoin(meetings, eq(meetings.classId, classes.id));
-
-  const filtered = isAdmin ? base : base.where(eq(classes.teacherId, teacherId));
-
-  return filtered.groupBy(classes.id, user.name).orderBy(asc(classes.name));
+    .leftJoin(meetings, eq(meetings.classId, classes.id))
+    .groupBy(classes.id)
+    .orderBy(asc(classes.name));
 }
 
-export async function getClassDetail(
-  classId: number,
-  teacherId: string,
-  isAdmin: boolean,
-) {
+export async function getClassDetail(classId: number) {
   const classRow = (
     await db
       .select({
@@ -49,17 +41,13 @@ export async function getClassDetail(
         code: classes.code,
         description: classes.description,
         academicYear: classes.academicYear,
-        teacherId: classes.teacherId,
-        teacherName: user.name,
       })
       .from(classes)
-      .leftJoin(user, eq(classes.teacherId, user.id))
       .where(eq(classes.id, classId))
       .limit(1)
   )[0];
 
   if (!classRow) return null;
-  if (!isAdmin && classRow.teacherId !== teacherId) return null;
 
   const [students, classMeetings, attendanceRows, assignmentRows] = await Promise.all([
     db
@@ -109,8 +97,8 @@ export async function getClassDetail(
   return { classRow, students, meetings: classMeetings, attendance: attendanceRows, assignments: assignmentRows };
 }
 
-export async function getTeacherDashboard(teacherId: string, isAdmin: boolean) {
-  const teacherClasses = await listTeacherClasses(teacherId, isAdmin);
+export async function getAdminClassDashboard() {
+  const teacherClasses = await listAllClassesForAdmin();
   const classIds = teacherClasses.map((row) => row.id);
 
   const [pendingRows, studentCountRow, attendanceCounts] = await Promise.all([
@@ -166,8 +154,8 @@ export async function getTeacherDashboard(teacherId: string, isAdmin: boolean) {
   };
 }
 
-export async function listSubmissionsForTeacher(teacherId: string, isAdmin: boolean) {
-  const base = db
+export async function listAllSubmissions() {
+  return db
     .select({
       id: submissions.id,
       studentId: submissions.studentId,
@@ -190,10 +178,8 @@ export async function listSubmissionsForTeacher(teacherId: string, isAdmin: bool
     .from(submissions)
     .innerJoin(assignments, eq(submissions.assignmentId, assignments.id))
     .innerJoin(classes, eq(assignments.classId, classes.id))
-    .innerJoin(user, eq(submissions.studentId, user.id));
-
-  const filtered = isAdmin ? base : base.where(eq(classes.teacherId, teacherId));
-  return filtered.orderBy(asc(submissions.score), desc(submissions.submittedAt));
+    .innerJoin(user, eq(submissions.studentId, user.id))
+    .orderBy(asc(submissions.score), desc(submissions.submittedAt));
 }
 
 export type ReportRow = {
@@ -214,10 +200,8 @@ export type ReportRow = {
 
 export async function getClassReport(
   classId: number,
-  teacherId: string,
-  isAdmin: boolean,
 ): Promise<{ className: string; rows: ReportRow[] } | null> {
-  const detail = await getClassDetail(classId, teacherId, isAdmin);
+  const detail = await getClassDetail(classId);
   if (!detail) return null;
 
   const { classRow, students, meetings: classMeetings } = detail;

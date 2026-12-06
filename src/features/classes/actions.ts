@@ -31,30 +31,16 @@ function generateCode(): string {
   return Array.from({ length: 6 }, () => alphabet[randomInt(alphabet.length)]).join("");
 }
 
-async function assertClassOwner(classId: number, teacherId: string, role: string) {
-  const row = (
-    await db
-      .select({ id: classes.id, teacherId: classes.teacherId })
-      .from(classes)
-      .where(eq(classes.id, classId))
-      .limit(1)
-  )[0];
-  if (!row) return false;
-  return role === "admin" || row.teacherId === teacherId;
-}
-
 export async function createClass(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/kelas");
+  await requireRole(["admin"], "/admin/kelas");
   const parsed = classSchema.safeParse({
     name: formData.get("name"),
     code: formData.get("code"),
     description: formData.get("description") || undefined,
   });
 
-  const base = user.role === "admin" ? "/admin/kelas" : "/guru/kelas";
-
   if (!parsed.success) {
-    back(base, "error", parsed.error.issues[0]?.message ?? "Data kelas tidak valid.");
+    back("/admin/kelas", "error", parsed.error.issues[0]?.message ?? "Data kelas tidak valid.");
   }
 
   try {
@@ -64,30 +50,25 @@ export async function createClass(formData: FormData) {
         name: parsed.data.name,
         code: parsed.data.code.toUpperCase(),
         description: parsed.data.description || null,
-        teacherId: user.id,
       })
       .returning({ id: classes.id });
 
-    revalidatePath(base);
-    revalidatePath("/guru");
-    back(base, "ok", `Kelas ${parsed.data.name} dibuat.`);
+    revalidatePath("/admin/kelas");
+    revalidatePath("/admin");
+    back("/admin/kelas", "ok", `Kelas ${parsed.data.name} dibuat.`);
     void created;
   } catch {
-    back(base, "error", "Kode kelas sudah dipakai. Gunakan kode lain.");
+    back("/admin/kelas", "error", "Kode kelas sudah dipakai. Gunakan kode lain.");
   }
 }
 
 export async function enrollStudent(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/kelas");
+  await requireRole(["admin"], "/admin/kelas");
   const classId = Number(formData.get("classId"));
   const identifier = String(formData.get("identifier") ?? "").trim();
 
-  const base = user.role === "admin" ? `/admin/kelas` : `/guru/kelas/${classId}`;
   if (!Number.isFinite(classId) || !identifier) {
-    back(base, "error", "Isi email atau NIS siswa.");
-  }
-  if (!(await assertClassOwner(classId, user.id, user.role))) {
-    back(base, "error", "Kamu tidak berhak mengelola kelas ini.");
+    back(`/admin/kelas`, "error", "Isi email atau NIS siswa.");
   }
 
   const byEmail = await db
@@ -109,7 +90,7 @@ export async function enrollStudent(formData: FormData) {
   }
 
   if (!student || student.role !== "siswa") {
-    back(base, "error", "Siswa tidak ditemukan. Periksa email atau NIS.");
+    back(`/admin/kelas`, "error", "Siswa tidak ditemukan. Periksa email atau NIS.");
   }
 
   await db
@@ -117,13 +98,13 @@ export async function enrollStudent(formData: FormData) {
     .values({ classId, studentId: student.id })
     .onConflictDoNothing();
 
-  revalidatePath(base);
-  revalidatePath("/guru");
-  back(base, "ok", `${student.name} ditambahkan ke kelas.`);
+  revalidatePath(`/admin/kelas`);
+  revalidatePath("/admin");
+  back(`/admin/kelas`, "ok", `${student.name} ditambahkan ke kelas.`);
 }
 
 export async function createMeeting(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/kelas");
+  await requireRole(["admin"], "/admin/kelas");
   const parsed = meetingSchema.safeParse({
     classId: formData.get("classId"),
     number: formData.get("number"),
@@ -133,13 +114,9 @@ export async function createMeeting(formData: FormData) {
   });
 
   const classId = Number(formData.get("classId"));
-  const base = user.role === "admin" ? "/admin/kelas" : `/guru/kelas/${classId}`;
 
   if (!parsed.success) {
-    back(base, "error", parsed.error.issues[0]?.message ?? "Data pertemuan tidak valid.");
-  }
-  if (!(await assertClassOwner(parsed.data.classId, user.id, user.role))) {
-    back(base, "error", "Kamu tidak berhak mengelola kelas ini.");
+    back(`/admin/kelas`, "error", parsed.error.issues[0]?.message ?? "Data pertemuan tidak valid.");
   }
 
   try {
@@ -153,16 +130,16 @@ export async function createMeeting(formData: FormData) {
       codeActive: false,
     });
   } catch {
-    back(base, "error", "Nomor pertemuan sudah ada di kelas ini.");
+    back(`/admin/kelas`, "error", "Nomor pertemuan sudah ada di kelas ini.");
   }
 
-  revalidatePath(base);
-  revalidatePath("/guru");
-  back(base, "ok", "Pertemuan ditambahkan.");
+  revalidatePath(`/admin/kelas`);
+  revalidatePath("/admin");
+  back(`/admin/kelas`, "ok", "Pertemuan ditambahkan.");
 }
 
 export async function toggleAttendanceCode(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/kelas");
+  await requireRole(["admin"], "/admin/kelas");
   const meetingId = Number(formData.get("meetingId"));
   const active = formData.get("active") === "true";
 
@@ -174,10 +151,7 @@ export async function toggleAttendanceCode(formData: FormData) {
       .limit(1)
   )[0];
 
-  if (!meeting) back("/guru/kelas", "error", "Pertemuan tidak ditemukan.");
-  if (!(await assertClassOwner(meeting.classId, user.id, user.role))) {
-    back("/guru/kelas", "error", "Kamu tidak berhak mengelola kelas ini.");
-  }
+  if (!meeting) back("/admin/kelas", "error", "Pertemuan tidak ditemukan.");
 
   await db
     .update(meetings)
@@ -187,17 +161,16 @@ export async function toggleAttendanceCode(formData: FormData) {
     })
     .where(eq(meetings.id, meetingId));
 
-  const base = user.role === "admin" ? "/admin/kelas" : `/guru/kelas/${meeting.classId}`;
-  revalidatePath(base);
+  revalidatePath("/admin/kelas");
   back(
-    base,
+    "/admin/kelas",
     "ok",
     active ? "Kode kehadiran dibuka. Bagikan kepada siswa." : "Kode kehadiran ditutup.",
   );
 }
 
 export async function regenerateAttendanceCode(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/kelas");
+  await requireRole(["admin"], "/admin/kelas");
   const meetingId = Number(formData.get("meetingId"));
   const meeting = (
     await db
@@ -207,23 +180,19 @@ export async function regenerateAttendanceCode(formData: FormData) {
       .limit(1)
   )[0];
 
-  if (!meeting) back("/guru/kelas", "error", "Pertemuan tidak ditemukan.");
-  if (!(await assertClassOwner(meeting.classId, user.id, user.role))) {
-    back("/guru/kelas", "error", "Kamu tidak berhak mengelola kelas ini.");
-  }
+  if (!meeting) back("/admin/kelas", "error", "Pertemuan tidak ditemukan.");
 
   await db
     .update(meetings)
     .set({ attendanceCode: generateCode() })
     .where(eq(meetings.id, meetingId));
 
-  const base = user.role === "admin" ? "/admin/kelas" : `/guru/kelas/${meeting.classId}`;
-  revalidatePath(base);
-  back(base, "ok", "Kode kehadiran baru dibuat.");
+  revalidatePath("/admin/kelas");
+  back("/admin/kelas", "ok", "Kode kehadiran baru dibuat.");
 }
 
 export async function saveAttendance(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/kelas");
+  await requireRole(["admin"], "/admin/kelas");
   const meetingId = Number(formData.get("meetingId"));
   const meeting = (
     await db
@@ -233,11 +202,7 @@ export async function saveAttendance(formData: FormData) {
       .limit(1)
   )[0];
 
-  if (!meeting) back("/guru/kelas", "error", "Pertemuan tidak ditemukan.");
-  const base = user.role === "admin" ? "/admin/kelas" : `/guru/kelas/${meeting.classId}`;
-  if (!(await assertClassOwner(meeting.classId, user.id, user.role))) {
-    back(base, "error", "Kamu tidak berhak mengelola kelas ini.");
-  }
+  if (!meeting) back("/admin/kelas", "error", "Pertemuan tidak ditemukan.");
 
   const roster = await db
     .select({ id: enrollments.studentId })
@@ -275,7 +240,7 @@ export async function saveAttendance(formData: FormData) {
         studentId: parsed.data.studentId,
         status: parsed.data.status,
         note: parsed.data.note || null,
-        markedBy: user.id,
+        markedBy: student.id, // Use studentId as markedBy since no teacher
         markedAt: new Date(),
       })
       .onConflictDoUpdate({
@@ -283,20 +248,20 @@ export async function saveAttendance(formData: FormData) {
         set: {
           status: parsed.data.status,
           note: parsed.data.note || null,
-          markedBy: user.id,
+          markedBy: student.id,
           markedAt: new Date(),
         },
       });
     saved += 1;
   }
 
-  revalidatePath(base);
-  revalidatePath("/guru");
-  back(base, "ok", `Presensi tersimpan untuk ${saved} siswa.`);
+  revalidatePath("/admin/kelas");
+  revalidatePath("/admin");
+  back("/admin/kelas", "ok", `Presensi tersimpan untuk ${saved} siswa.`);
 }
 
 export async function createAssignment(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/kelas");
+  await requireRole(["admin"], "/admin/kelas");
   const parsed = assignmentSchema.safeParse({
     classId: formData.get("classId"),
     meetingId: formData.get("meetingId") || undefined,
@@ -308,13 +273,9 @@ export async function createAssignment(formData: FormData) {
   });
 
   const classId = Number(formData.get("classId"));
-  const base = user.role === "admin" ? "/admin/kelas" : `/guru/kelas/${classId}`;
 
   if (!parsed.success) {
-    back(base, "error", parsed.error.issues[0]?.message ?? "Data tugas tidak valid.");
-  }
-  if (!(await assertClassOwner(parsed.data.classId, user.id, user.role))) {
-    back(base, "error", "Kamu tidak berhak mengelola kelas ini.");
+    back(`/admin/kelas`, "error", parsed.error.issues[0]?.message ?? "Data tugas tidak valid.");
   }
 
   await db.insert(assignments).values({
@@ -325,10 +286,10 @@ export async function createAssignment(formData: FormData) {
     kind: parsed.data.kind,
     maxScore: parsed.data.maxScore,
     dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null,
-    createdBy: user.id,
+    createdBy: null, // No teacher, admin creates assignments
   });
 
-  revalidatePath(base);
-  revalidatePath("/guru");
-  back(base, "ok", "Tugas ditambahkan.");
+  revalidatePath("/admin/kelas");
+  revalidatePath("/admin");
+  back("/admin/kelas", "ok", "Tugas ditambahkan.");
 }

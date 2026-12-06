@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { SidebarNav, type NavItem } from "@/components/sidebar-nav";
 import { SignOutButton } from "@/components/sign-out-button";
@@ -9,32 +10,23 @@ import type { SessionUser } from "@/lib/session";
 import { initials } from "@/lib/utils";
 
 const studentNav: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", icon: "dashboard", exact: true },
-  { href: "/materi", label: "Materi", icon: "book" },
-  { href: "/kuis", label: "Kuis & Tes", icon: "quiz" },
-  { href: "/tugas", label: "Tugas", icon: "assignment" },
-  { href: "/presensi", label: "Presensi", icon: "attendance" },
-  { href: "/jurnal", label: "Jurnal", icon: "journal" },
-  { href: "/perkembangan", label: "Perkembangan", icon: "growth" },
-];
-
-const teacherNav: NavItem[] = [
-  { href: "/guru", label: "Dashboard Mentor", icon: "dashboard", exact: true },
-  { href: "/guru/kelas", label: "Kelas & Presensi", icon: "school" },
-  { href: "/guru/penilaian", label: "Penilaian", icon: "quiz" },
-  { href: "/guru/laporan", label: "Laporan", icon: "report" },
+  { href: "/dashboard", label: "Beranda", icon: "dashboard", exact: true },
+  { href: "/eksplorasi", label: "Eksplorasi Diri", icon: "compass" },
+  { href: "/materi", label: "Ruang Belajar", icon: "book" },
+  { href: "/jurnal", label: "Ruang Refleksi", icon: "journal" },
+  { href: "/perkembangan", label: "Perjalanan Saya", icon: "growth" },
 ];
 
 const adminNav: NavItem[] = [
   { href: "/admin", label: "Ringkasan", icon: "activity", exact: true },
   { href: "/admin/pengguna", label: "Pengguna", icon: "users" },
-  { href: "/admin/kelas", label: "Kelas", icon: "class" },
   { href: "/admin/materi", label: "Materi", icon: "library" },
+  { href: "/admin/presensi", label: "Presensi", icon: "attendance" },
+  { href: "/admin/kelas", label: "Kelas", icon: "class" },
 ];
 
 function navFor(role: SessionUser["role"]) {
   if (role === "admin") return adminNav;
-  if (role === "guru") return teacherNav;
   return studentNav;
 }
 
@@ -52,6 +44,14 @@ export function AppShell({
           <div className="flex items-center justify-between gap-3 lg:block">
             <BrandLogo subtitle={ROLE_LABELS[user.role]} />
             <div className="flex items-center gap-1 lg:hidden">
+              {user.role !== "admin" ? (
+                <Link
+                  href="/profil"
+                  className="rounded-lg px-2 py-1 text-xs font-semibold text-muted"
+                >
+                  Profil
+                </Link>
+              ) : null}
               <ThemeToggle />
               <SignOutButton compact />
             </div>
@@ -79,6 +79,14 @@ export function AppShell({
               <ThemeToggle />
               <SignOutButton />
             </div>
+            {user.role !== "admin" ? (
+              <Link
+                href="/profil"
+                className="mt-3 block text-center text-xs font-medium text-muted transition-colors hover:text-leaf-700"
+              >
+                Profil & nama tampilan
+              </Link>
+            ) : null}
           </div>
         </aside>
 

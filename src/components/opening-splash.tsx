@@ -20,12 +20,24 @@ export function OpeningSplash() {
   useEffect(() => {
     if (shownThisLoad) return;
 
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     // Tandai hanya setelah benar-benar tampil, supaya StrictMode
     // (double-mount di dev) tidak menelan animasi.
     const raf = window.requestAnimationFrame(() => {
       shownThisLoad = true;
       setVisible(true);
+      if (reduceMotion) {
+        window.setTimeout(() => setVisible(false), 400);
+      }
     });
+
+    if (reduceMotion) {
+      return () => window.cancelAnimationFrame(raf);
+    }
+
     const toLeave = window.setTimeout(() => setLeaving(true), 2400);
     const toHide = window.setTimeout(() => setVisible(false), 2950);
     return () => {
@@ -73,9 +85,16 @@ export function OpeningSplash() {
         </p>
       </div>
 
-      <span className="absolute bottom-8 animate-rt-tagline text-xs text-muted/70">
-        Ketuk untuk melewati
-      </span>
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          dismiss();
+        }}
+        className="absolute bottom-8 rounded-full border border-line bg-white/80 px-4 py-1.5 text-xs font-semibold text-muted backdrop-blur transition-colors hover:text-ink dark:bg-white/10 dark:hover:text-white"
+      >
+        Lewati
+      </button>
     </div>
   );
 }

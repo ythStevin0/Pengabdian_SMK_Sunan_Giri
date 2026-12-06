@@ -39,8 +39,8 @@ const features = [
   },
   {
     icon: Trophy,
-    title: "Progres & lencana",
-    body: "Setiap langkah kecil memberi XP dan lencana, membuat kebiasaan terasa ringan.",
+    title: "Perjalanan & pencapaian",
+    body: "Lihat rekam jejak materi, eksplorasi, refleksi, dan kehadiranmu dalam satu tempat.",
   },
   {
     icon: Target,

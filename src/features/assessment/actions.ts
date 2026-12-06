@@ -145,7 +145,7 @@ export async function submitAssignment(formData: FormData) {
     back(
       `/tugas/${assignment.id}`,
       "error",
-      "Tugas sudah dinilai sehingga tidak dapat diubah. Hubungi guru bila perlu perbaikan.",
+      "Tugas sudah dinilai sehingga tidak dapat diubah. Hubungi admin bila perlu perbaikan.",
     );
   }
 
@@ -206,7 +206,7 @@ export async function submitAssignment(formData: FormData) {
 }
 
 export async function gradeSubmission(formData: FormData) {
-  const user = await requireRole(["guru", "admin"], "/guru/penilaian");
+  await requireRole(["admin"], "/admin/penilaian");
   const parsed = gradeSchema.safeParse({
     submissionId: formData.get("submissionId"),
     score: formData.get("score"),
@@ -214,7 +214,7 @@ export async function gradeSubmission(formData: FormData) {
   });
 
   if (!parsed.success) {
-    back("/guru/penilaian", "error", parsed.error.issues[0]?.message ?? "Nilai tidak valid.");
+    back("/admin/penilaian", "error", parsed.error.issues[0]?.message ?? "Nilai tidak valid.");
   }
 
   const row = (
@@ -222,25 +222,19 @@ export async function gradeSubmission(formData: FormData) {
       .select({
         submissionId: submissions.id,
         maxScore: assignments.maxScore,
-        teacherId: classes.teacherId,
       })
       .from(submissions)
       .innerJoin(assignments, eq(submissions.assignmentId, assignments.id))
-      .innerJoin(classes, eq(assignments.classId, classes.id))
       .where(eq(submissions.id, parsed.data.submissionId))
       .limit(1)
   )[0];
 
   if (!row) {
-    back("/guru/penilaian", "error", "Pengumpulan tidak ditemukan.");
-  }
-
-  if (user.role !== "admin" && row.teacherId !== user.id) {
-    back("/guru/penilaian", "error", "Kamu tidak berhak menilai tugas kelas ini.");
+    back("/admin/penilaian", "error", "Pengumpulan tidak ditemukan.");
   }
 
   if (parsed.data.score > row.maxScore) {
-    back("/guru/penilaian", "error", `Nilai maksimal untuk tugas ini adalah ${row.maxScore}.`);
+    back("/admin/penilaian", "error", `Nilai maksimal untuk tugas ini adalah ${row.maxScore}.`);
   }
 
   await db
@@ -248,13 +242,12 @@ export async function gradeSubmission(formData: FormData) {
     .set({
       score: parsed.data.score,
       feedback: parsed.data.feedback || null,
-      gradedBy: user.id,
+      gradedBy: null, // Admin grades
       gradedAt: new Date(),
     })
     .where(eq(submissions.id, row.submissionId));
 
-  revalidatePath("/guru/penilaian");
-  revalidatePath("/guru");
-  revalidatePath("/guru/laporan");
-  back("/guru/penilaian", "ok", "Nilai tersimpan.");
+  revalidatePath("/admin/penilaian");
+  revalidatePath("/admin");
+  back("/admin/penilaian", "ok", "Nilai tersimpan.");
 }

@@ -58,12 +58,11 @@ export default async function AdminClassesPage({
                         {classRow.description || "Tanpa deskripsi"}
                       </p>
                       <p className="mt-1 text-xs text-muted">
-                        {classRow.studentCount} siswa · Guru {classRow.teacherName ?? "belum ditetapkan"} ·
-                        Dibuat {formatDate(classRow.createdAt)}
+                        {classRow.studentCount} siswa · Dibuat {formatDate(classRow.createdAt)}
                       </p>
                     </div>
                     <Link
-                      href={`/guru/kelas/${classRow.id}`}
+                      href={`/admin/kelas/${classRow.id}`}
                       className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
                     >
                       <Users /> Kelola <ArrowRight />
@@ -91,8 +90,7 @@ export default async function AdminClassesPage({
               <Plus /> Simpan kelas
             </Button>
             <p className="text-xs text-muted">
-              Kelas akan tercatat atas namamu sebagai guru pengampu. Peran guru dapat diubah
-              melalui halaman pengguna.
+              Kelas dibuat tanpa guru pengampu. Kelola pengguna melalui halaman pengguna.
             </p>
           </form>
         </Card>

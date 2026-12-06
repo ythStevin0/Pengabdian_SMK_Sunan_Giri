@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { auth } from "@/lib/auth";
 
-export type UserRole = "siswa" | "guru" | "admin";
+export type UserRole = "siswa" | "admin";
 
 export type SessionUser = {
   id: string;
@@ -14,7 +14,7 @@ export type SessionUser = {
 };
 
 function normalizeRole(role: unknown): UserRole {
-  if (role === "guru" || role === "admin") return role;
+  if (role === "admin") return role;
   return "siswa";
 }
 
@@ -52,7 +52,6 @@ export async function requireRole(
 
 export function homeForRole(role: UserRole): string {
   if (role === "admin") return "/admin";
-  if (role === "guru") return "/guru";
   return "/dashboard";
 }
 

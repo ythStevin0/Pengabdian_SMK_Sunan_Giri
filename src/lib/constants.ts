@@ -22,6 +22,5 @@ export const ATTENDANCE_LABELS: Record<string, string> = {
 
 export const ROLE_LABELS: Record<string, string> = {
   siswa: "Pelajar",
-  guru: "Mentor",
   admin: "Admin",
 };
