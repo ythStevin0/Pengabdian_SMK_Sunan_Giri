@@ -49,7 +49,7 @@ export default async function AdminUsersPage({
               <Input id="name" name="name" placeholder="Nama siswa atau guru" required minLength={2} />
             </Field>
             <Field label="Email" htmlFor="email">
-              <Input id="email" name="email" type="email" placeholder="nama@sekolah.sch.id" required />
+              <Input id="email" name="email" type="email" placeholder="nama@email.com" required />
             </Field>
             <Field label="Kata sandi awal" htmlFor="password" hint="Minimal 8 karakter.">
               <Input
@@ -66,7 +66,6 @@ export default async function AdminUsersPage({
               <Field label="Peran" htmlFor="role">
                 <Select id="role" name="role" defaultValue="siswa">
                   <option value="siswa">Siswa</option>
-                  <option value="guru">Guru</option>
                   <option value="admin">Admin</option>
                 </Select>
               </Field>
@@ -102,7 +101,7 @@ export default async function AdminUsersPage({
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge
                         tone={
-                          account.role === "admin" ? "sun" : account.role === "guru" ? "sky" : "leaf"
+                          account.role === "admin" ? "sun" : "leaf"
                         }
                       >
                         {ROLE_LABELS[account.role] ?? account.role}
@@ -128,7 +127,6 @@ export default async function AdminUsersPage({
                         className="h-9 w-28 py-1.5 text-xs"
                       >
                         <option value="siswa">Siswa</option>
-                        <option value="guru">Guru</option>
                         <option value="admin">Admin</option>
                       </Select>
                       <Button type="submit" size="sm" variant="outline">

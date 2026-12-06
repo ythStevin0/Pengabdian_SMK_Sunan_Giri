@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes 
 import { cn } from "@/lib/utils";
 
 const base =
-  "w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-leaf-400 focus:ring-2 focus:ring-leaf-200 disabled:opacity-60 dark:bg-[#18261e] dark:text-leaf-50";
+  "w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-leaf-400 focus:ring-2 focus:ring-leaf-200 disabled:opacity-60 dark:bg-[#1a1430] dark:text-leaf-50";
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(base, className)} {...props} />;

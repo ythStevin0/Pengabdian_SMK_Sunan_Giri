@@ -58,12 +58,11 @@ export default async function AdminClassesPage({
                         {classRow.description || "Tanpa deskripsi"}
                       </p>
                       <p className="mt-1 text-xs text-muted">
-                        {classRow.studentCount} siswa · Guru {classRow.teacherName ?? "belum ditetapkan"} ·
-                        Dibuat {formatDate(classRow.createdAt)}
+                        {classRow.studentCount} siswa · Dibuat {formatDate(classRow.createdAt)}
                       </p>
                     </div>
                     <Link
-                      href={`/guru/kelas/${classRow.id}`}
+                      href={`/admin/kelas/${classRow.id}`}
                       className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
                     >
                       <Users /> Kelola <ArrowRight />
@@ -79,10 +78,10 @@ export default async function AdminClassesPage({
           <h2 className="font-display text-lg font-bold text-ink dark:text-leaf-50">Buat kelas</h2>
           <form action={createClass} className="mt-4 space-y-3">
             <Field label="Nama kelas" htmlFor="name">
-              <Input id="name" name="name" placeholder="TKJ X - Literasi Digital" required />
+              <Input id="name" name="name" placeholder="Kelas Pengembangan Diri" required />
             </Field>
             <Field label="Kode kelas" htmlFor="code">
-              <Input id="code" name="code" placeholder="TKJ-X-2026" required />
+              <Input id="code" name="code" placeholder="TUMBUH-2026" required />
             </Field>
             <Field label="Deskripsi" htmlFor="description">
               <Textarea id="description" name="description" className="min-h-20" />
@@ -91,8 +90,7 @@ export default async function AdminClassesPage({
               <Plus /> Simpan kelas
             </Button>
             <p className="text-xs text-muted">
-              Kelas akan tercatat atas namamu sebagai guru pengampu. Peran guru dapat diubah
-              melalui halaman pengguna.
+              Kelas dibuat tanpa guru pengampu. Kelola pengguna melalui halaman pengguna.
             </p>
           </form>
         </Card>

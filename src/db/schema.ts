@@ -101,7 +101,6 @@ export const classes = pgTable("classes", {
   name: text("name").notNull(),
   code: text("code").notNull().unique(),
   description: text("description"),
-  teacherId: text("teacher_id").references(() => user.id, { onDelete: "set null" }),
   academicYear: text("academic_year").default("2026/2027").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
@@ -363,6 +362,104 @@ export const xpEvents = pgTable(
 );
 
 /* -------------------------------------------------------------------------- */
+/* Kegiatan, presensi mandiri, eksplorasi diri, dan progres materi           */
+/* -------------------------------------------------------------------------- */
+
+export const activityStatus = pgEnum("activity_status", [
+  "draft",
+  "published",
+  "closed",
+]);
+
+export const attendanceStatusSimple = pgEnum("attendance_status_simple", [
+  "hadir",
+  "izin",
+  "sakit",
+]);
+
+export const activities = pgTable(
+  "activities",
+  {
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
+    title: text("title").notNull(),
+    description: text("description"),
+    location: text("location"),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
+    endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+    checkInDeadline: timestamp("check_in_deadline", { withTimezone: true }).notNull(),
+    status: activityStatus("status").default("draft").notNull(),
+    createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("activities_status_idx").on(table.status),
+    index("activities_starts_idx").on(table.startsAt),
+  ],
+);
+
+export const activityAttendance = pgTable(
+  "activity_attendance",
+  {
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
+    activityId: bigint("activity_id", { mode: "number" })
+      .notNull()
+      .references(() => activities.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    status: attendanceStatusSimple("status").default("hadir").notNull(),
+    markedAt: timestamp("marked_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("activity_attendance_activity_user_unique").on(
+      table.activityId,
+      table.userId,
+    ),
+    index("activity_attendance_user_idx").on(table.userId),
+  ],
+);
+
+export const explorationEntries = pgTable(
+  "exploration_entries",
+  {
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    theme: text("theme").notNull(),
+    answers: jsonb("answers").$type<string[]>().notNull(),
+    summary: text("summary"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("exploration_entries_user_idx").on(table.userId),
+    index("exploration_entries_theme_idx").on(table.theme),
+  ],
+);
+
+export const materialProgress = pgTable(
+  "material_progress",
+  {
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    materialId: bigint("material_id", { mode: "number" })
+      .notNull()
+      .references(() => materials.id, { onDelete: "cascade" }),
+    completedAt: timestamp("completed_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("material_progress_user_material_unique").on(
+      table.userId,
+      table.materialId,
+    ),
+    index("material_progress_user_idx").on(table.userId),
+  ],
+);
+
+/* -------------------------------------------------------------------------- */
 /* Relasi                                                                     */
 /* -------------------------------------------------------------------------- */
 
@@ -374,8 +471,7 @@ export const userRelations = relations(user, ({ one, many }) => ({
   enrollments: many(enrollments),
 }));
 
-export const classRelations = relations(classes, ({ one, many }) => ({
-  teacher: one(user, { fields: [classes.teacherId], references: [user.id] }),
+export const classRelations = relations(classes, ({ many }) => ({
   enrollments: many(enrollments),
   meetings: many(meetings),
   assignments: many(assignments),
@@ -445,6 +541,30 @@ export const xpEventRelations = relations(xpEvents, ({ one }) => ({
   user: one(user, { fields: [xpEvents.userId], references: [user.id] }),
 }));
 
+export const activityRelations = relations(activities, ({ many }) => ({
+  attendance: many(activityAttendance),
+}));
+
+export const activityAttendanceRelations = relations(activityAttendance, ({ one }) => ({
+  activity: one(activities, {
+    fields: [activityAttendance.activityId],
+    references: [activities.id],
+  }),
+  user: one(user, { fields: [activityAttendance.userId], references: [user.id] }),
+}));
+
+export const explorationEntryRelations = relations(explorationEntries, ({ one }) => ({
+  user: one(user, { fields: [explorationEntries.userId], references: [user.id] }),
+}));
+
+export const materialProgressRelations = relations(materialProgress, ({ one }) => ({
+  user: one(user, { fields: [materialProgress.userId], references: [user.id] }),
+  material: one(materials, {
+    fields: [materialProgress.materialId],
+    references: [materials.id],
+  }),
+}));
+
 export const schema = {
   user,
   session,
@@ -465,4 +585,8 @@ export const schema = {
   journals,
   goals,
   xpEvents,
+  activities,
+  activityAttendance,
+  explorationEntries,
+  materialProgress,
 };

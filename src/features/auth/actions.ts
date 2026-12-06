@@ -79,7 +79,6 @@ export async function createUser(formData: FormData) {
 
   revalidatePath("/admin/pengguna");
   revalidatePath("/admin");
-  revalidatePath("/guru");
   back("ok", `Akun ${parsed.data.name} berhasil dibuat.`);
 }
 
@@ -88,7 +87,7 @@ export async function updateUserRole(formData: FormData) {
   const userId = String(formData.get("userId") ?? "");
   const role = String(formData.get("role") ?? "");
 
-  if (!userId || !["siswa", "guru", "admin"].includes(role)) {
+  if (!userId || !["siswa", "admin"].includes(role)) {
     back("error", "Data peran tidak valid.");
   }
   if (userId === admin.id) {

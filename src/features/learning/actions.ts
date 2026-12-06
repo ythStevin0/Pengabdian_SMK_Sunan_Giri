@@ -111,7 +111,7 @@ export async function useAttendanceCode(formData: FormData) {
   )[0];
 
   if (!meeting || !meeting.active || !meeting.code) {
-    back("/presensi", "error", "Kode kehadiran belum dibuka oleh guru.");
+    back("/presensi", "error", "Kode kehadiran belum dibuka.");
   }
 
   if (meeting.code.toUpperCase() !== code) {
