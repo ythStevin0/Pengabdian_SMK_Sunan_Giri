@@ -1,11 +1,11 @@
 {
-  "name": "RuangTumbuh — SMK Sunan Giri Menganti",
+  "name": "RuangTumbuh — Kenali Diri, Tumbuh Lebih Baik",
   "short_name": "RuangTumbuh",
-  "description": "Platform pelatihan website edukasi interaktif dan pengembangan diri.",
+  "description": "Platform pengembangan diri untuk mengenali potensi, belajar, berefleksi, dan tumbuh bersama.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f7f2",
-  "theme_color": "#247230",
+  "background_color": "#f7f6fb",
+  "theme_color": "#7136e8",
   "lang": "id",
   "icons": [
     {

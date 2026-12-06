@@ -92,10 +92,10 @@ export default async function TeacherClassesPage({
           </p>
           <form action={createClass} className="mt-4 space-y-3">
             <Field label="Nama kelas" htmlFor="name">
-              <Input id="name" name="name" placeholder="TKJ X - Literasi Digital" required />
+              <Input id="name" name="name" placeholder="Kelas Pengembangan Diri" required />
             </Field>
             <Field label="Kode kelas" htmlFor="code" hint="Huruf, angka, tanda hubung.">
-              <Input id="code" name="code" placeholder="TKJ-X-2026" required />
+              <Input id="code" name="code" placeholder="TUMBUH-2026" required />
             </Field>
             <Field label="Deskripsi" htmlFor="description">
               <Textarea

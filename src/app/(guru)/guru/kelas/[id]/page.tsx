@@ -381,7 +381,7 @@ export default async function ClassDetailPage({
               <Input
                 id="identifier"
                 name="identifier"
-                placeholder="siswa@sekolah.sch.id atau NIS"
+                placeholder="nama@email.com atau NIS"
                 required
               />
             </Field>

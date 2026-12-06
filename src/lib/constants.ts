@@ -1,7 +1,7 @@
 export const PROGRAM_NAME = "RuangTumbuh";
-export const PROGRAM_TAGLINE =
-  "Ruang belajar digital untuk tumbuh, berkarya, dan berdaya.";
-export const SCHOOL_NAME = "SMK Sunan Giri Menganti";
+export const PROGRAM_TAGLINE = "Kenali Diri, Tumbuh Lebih Baik.";
+export const PROGRAM_DESCRIPTION =
+  "Platform pengembangan diri untuk mengenali potensi, belajar, berefleksi, dan tumbuh bersama.";
 export const MEETING_COUNT = 10;
 export const MIN_ATTENDANCE = 8;
 export const PASSING_SCORE = 70;
@@ -21,7 +21,7 @@ export const ATTENDANCE_LABELS: Record<string, string> = {
 };
 
 export const ROLE_LABELS: Record<string, string> = {
-  siswa: "Siswa",
-  guru: "Guru",
+  siswa: "Pelajar",
+  guru: "Mentor",
   admin: "Admin",
 };

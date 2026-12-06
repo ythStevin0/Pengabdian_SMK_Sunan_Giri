@@ -44,7 +44,7 @@ export default async function StudentDashboardPage({
     <div>
       <FlashMessage ok={params.ok} error={params.error} />
       <PageHeader
-        eyebrow={`${PROGRAM_NAME} · Semester ini`}
+        eyebrow={`${PROGRAM_NAME} · Perjalananmu`}
         title={`Halo, ${firstName}!`}
         description={
           data.studentClass

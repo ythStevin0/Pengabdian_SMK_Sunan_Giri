@@ -109,14 +109,14 @@ Kamu dapat mengidentifikasi kategori website edukasi dan memilih platform yang s
 | Konten belajar | Khan Academy, Rumah Belajar | Menonton penjelasan dan berlatih soal |
 | Desain & kolaborasi | Canva, Padlet | Membuat karya visual dan diskusi |
 | LMS | Google Classroom | Mengelola kelas dan tugas |
-| Coding & jaringan | W3Schools, freeCodeCamp, Packet Tracer | Praktik kejuruan TKJ/RPL |
+| Coding & jaringan | W3Schools, freeCodeCamp, Packet Tracer | Praktik keterampilan digital |
 
 ## Kriteria memilih platform
 - Sesuai dengan **tujuan belajar**, bukan sekadar populer.
 - Mudah digunakan dan tidak memerlukan perangkat mahal.
 - Menyediakan **umpan balik** atas jawabanmu.
 - Aman: tidak meminta data pribadi yang tidak perlu.
-- Bisa diakses dengan koneksi internet sekolah.
+- Bisa diakses dengan koneksi internet.
 
 ## Tugas singkat
 Pilih satu platform dari tabel. Jelaskan: apa fungsinya, kapan kamu akan memakainya, dan apa kekurangannya.
@@ -134,7 +134,7 @@ Kamu mampu mengoperasikan Quizizz/Kahoot!, mengikuti kuis, dan membuat kuis sede
 
 ## Langkah mengikuti kuis
 1. Buka **quizizz.com** atau **kahoot.it**.
-2. Masuk dengan akun Google sekolah.
+2. Masuk dengan akun Google.
 3. Masukkan kode kuis yang dibagikan guru.
 4. Baca soal dengan teliti, lalu pilih jawaban.
 5. Catat skor dan soal yang masih salah.
@@ -206,7 +206,7 @@ Kamu mampu memanfaatkan simulasi dan konten pembelajaran digital untuk menjelask
 - **GeoGebra** — https://www.geogebra.org/ — geometri dan grafik interaktif.
 
 ## Cara mengeksplorasi
-1. Pilih satu topik yang sedang dipelajari di sekolah.
+1. Pilih satu topik yang sedang kamu pelajari.
 2. Cari simulasi atau video yang relevan.
 3. Ubah satu variabel pada simulasi dan amati perubahannya.
 4. Catat kesimpulan dengan bahasamu sendiri.
@@ -255,13 +255,13 @@ Padlet adalah papan daring untuk menempel catatan, tautan, dan gambar. Aturan ke
 Satu poster/infografis tentang materi pelajaran, plus satu kontribusi di Padlet kelas.`,
   },
   {
-    slug: "platform-tkj-packet-tracer-w3schools",
-    title: "Website Edukasi Khusus TKJ: Packet Tracer, W3Schools, freeCodeCamp",
+    slug: "platform-edukasi-digital-packet-tracer",
+    title: "Eksplorasi Platform Edukasi Digital: Packet Tracer, W3Schools, freeCodeCamp",
     meetingNumber: 7,
     excerpt:
       "Praktik platform kejuruan untuk simulasi jaringan dan dasar pemrograman web.",
     content: `## Tujuan
-Kamu mampu menggunakan platform yang relevan dengan program TKJ untuk latihan terbimbing.
+Kamu mampu menggunakan platform yang relevan dengan bidang digital untuk latihan terbimbing.
 
 ## Cisco Packet Tracer
 - Simulasi jaringan: menghubungkan PC, switch, dan router.
@@ -281,7 +281,7 @@ Kamu mampu menggunakan platform yang relevan dengan program TKJ untuk latihan te
 
 ## Etika praktik
 - Gunakan perangkat dan akun sendiri.
-- Jangan mengubah konfigurasi jaringan sekolah tanpa izin.
+- Jangan mengubah konfigurasi jaringan tanpa izin.
 - Simpan tangkapan layar sebagai bukti latihan.
 
 ## Produk pertemuan ini
@@ -297,7 +297,7 @@ Lembar latihan berisi topologi, langkah, hasil ping, dan satu tangkapan layar.`,
 Kamu mampu menerapkan etika digital dan menjaga keamanan data pribadi saat menggunakan layanan daring.
 
 ## Jejak digital
-Setiap unggahan, komentar, dan pencarian meninggalkan jejak. Jejak digital bisa bertahan lama dan dilihat orang lain, termasuk calon sekolah atau pemberi kerja. **Berpikir sebelum mengunggah.**
+Setiap unggahan, komentar, dan pencarian meninggalkan jejak. Jejak digital bisa bertahan lama dan dilihat orang lain, termasuk calon lembaga atau pemberi kerja. **Berpikir sebelum mengunggah.**
 
 ## Data pribadi
 Data pribadi meliputi nama lengkap, alamat, nomor telepon, foto, dan riwayat kesehatan. UU Perlindungan Data Pribadi mengatur pemrosesan data, termasuk data anak, sehingga diperlukan persetujuan orang tua/wali.
@@ -419,7 +419,7 @@ async function main() {
   const existing = await db
     .select({ id: user.id })
     .from(user)
-    .where(eq(user.email, "admin@sunan-giri.sch.id"))
+    .where(eq(user.email, "admin@ruangtumbuh.id"))
     .limit(1);
 
   if (existing.length > 0) {
@@ -429,25 +429,25 @@ async function main() {
 
   const adminId = await createAccount({
     name: "Administrator RuangTumbuh",
-    email: "admin@sunan-giri.sch.id",
+    email: "admin@ruangtumbuh.id",
     password: "Admin#2026",
     role: "admin",
   });
 
   const teacherId = await createAccount({
     name: "Bu Rina Puspita",
-    email: "guru@sunan-giri.sch.id",
+    email: "guru@ruangtumbuh.id",
     password: "Guru#2026",
     role: "guru",
   });
 
   const studentNames = [
-    ["Aisyah Nur Fadilah", "siswa1@sunan-giri.sch.id", "26001"],
-    ["Bagas Pratama", "siswa2@sunan-giri.sch.id", "26002"],
-    ["Citra Maharani", "siswa3@sunan-giri.sch.id", "26003"],
-    ["Dimas Ardiansyah", "siswa4@sunan-giri.sch.id", "26004"],
-    ["Eka Putri Lestari", "siswa5@sunan-giri.sch.id", "26005"],
-    ["Farhan Maulana", "siswa6@sunan-giri.sch.id", "26006"],
+    ["Aisyah Nur Fadilah", "siswa1@ruangtumbuh.id", "26001"],
+    ["Bagas Pratama", "siswa2@ruangtumbuh.id", "26002"],
+    ["Citra Maharani", "siswa3@ruangtumbuh.id", "26003"],
+    ["Dimas Ardiansyah", "siswa4@ruangtumbuh.id", "26004"],
+    ["Eka Putri Lestari", "siswa5@ruangtumbuh.id", "26005"],
+    ["Farhan Maulana", "siswa6@ruangtumbuh.id", "26006"],
   ] as const;
 
   const studentIds: string[] = [];
@@ -466,10 +466,10 @@ async function main() {
   const [classRow] = await db
     .insert(classes)
     .values({
-      name: "TKJ X — Literasi Digital 2026/2027",
-      code: "TKJ-X-2026",
+      name: "RuangTumbuh — Kelas Pengembangan Diri",
+      code: "TUMBUH-2026",
       description:
-        "Kelas pelatihan website edukasi interaktif untuk siswa TKJ, 10 pertemuan.",
+        "Kelas pengembangan diri untuk mengenali potensi dan membangun kebiasaan baik, 10 pertemuan.",
       teacherId,
       academicYear: "2026/2027",
     })
@@ -499,7 +499,7 @@ async function main() {
     "Game Edukasi: Wordwall, LearningApps, Educaplay",
     "Simulasi & Konten Belajar",
     "Desain Media & Kolaborasi",
-    "Website Edukasi Khusus TKJ",
+    "Eksplorasi Platform Edukasi Digital",
     "Etika Digital & Keamanan Berinternet",
     "Proyek Kelompok",
     "Presentasi, Post-test & Refleksi",
@@ -669,7 +669,7 @@ async function main() {
       {
         classId: classRow.id,
         meetingId: meetingRows[6].id,
-        title: "Latihan terbimbing TKJ",
+        title: "Latihan terbimbing",
         description:
           "Kumpulkan lembar latihan Packet Tracer/W3Schools beserta tangkapan layar.",
         kind: "latihan",
@@ -814,9 +814,9 @@ async function main() {
   ]);
 
   console.log("Seed selesai.");
-  console.log("Admin : admin@sunan-giri.sch.id / Admin#2026");
-  console.log("Guru  : guru@sunan-giri.sch.id / Guru#2026");
-  console.log("Siswa : siswa1@sunan-giri.sch.id / Siswa#2026 (siswa2–6 juga tersedia)");
+  console.log("Admin : admin@ruangtumbuh.id / Admin#2026");
+  console.log("Guru  : guru@ruangtumbuh.id / Guru#2026");
+  console.log("Siswa : siswa1@ruangtumbuh.id / Siswa#2026 (siswa2–6 juga tersedia)");
   console.log(`Admin id: ${adminId}`);
 }
 

@@ -3,19 +3,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --canvas: #f5f7f2;
+  --canvas: #f7f6fb;
   --surface: #ffffff;
-  --ink: #17241e;
-  --muted: #5c6f65;
-  --line: #dfe6dc;
+  --ink: #263445;
+  --muted: #718096;
+  --line: #e7e3f2;
 }
 
 .dark {
-  --canvas: #0e1712;
-  --surface: #14211a;
-  --ink: #e7f0e8;
-  --muted: #9db2a4;
-  --line: #26382d;
+  --canvas: #120e1f;
+  --surface: #1a1430;
+  --ink: #ede9f7;
+  --muted: #a79fc0;
+  --line: #2e2650;
   color-scheme: dark;
 }
 
@@ -26,32 +26,36 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
 
-  --color-leaf-50: #eef7ee;
-  --color-leaf-100: #d7efd7;
-  --color-leaf-200: #b2dfb3;
-  --color-leaf-300: #84c987;
-  --color-leaf-400: #55ad5b;
-  --color-leaf-500: #358f3e;
-  --color-leaf-600: #247230;
-  --color-leaf-700: #1d5b29;
-  --color-leaf-800: #194924;
-  --color-leaf-900: #153c20;
+  /* Palet utama: ungu RuangTumbuh (dipetakan ke nama leaf agar kompatibel) */
+  --color-leaf-50: #f3eefe;
+  --color-leaf-100: #e7dcfd;
+  --color-leaf-200: #cfbafb;
+  --color-leaf-300: #b096f4;
+  --color-leaf-400: #9268ee;
+  --color-leaf-500: #7a46eb;
+  --color-leaf-600: #7136e8;
+  --color-leaf-700: #5521c9;
+  --color-leaf-800: #451aa3;
+  --color-leaf-900: #34137a;
 
-  --color-sun-50: #fdf8e7;
-  --color-sun-100: #fbeec2;
-  --color-sun-200: #f7dc8a;
-  --color-sun-300: #f2c44c;
-  --color-sun-400: #ecad24;
-  --color-sun-500: #d98f12;
-  --color-sun-600: #b96b0c;
-  --color-sun-700: #944d0e;
+  /* Aksen kuning */
+  --color-sun-50: #fef8e6;
+  --color-sun-100: #fdeec2;
+  --color-sun-200: #fbdd86;
+  --color-sun-300: #f8cb4e;
+  --color-sun-400: #f5b51b;
+  --color-sun-500: #d99a0f;
+  --color-sun-600: #b37c0a;
+  --color-sun-700: #8c5e0a;
+  --color-sun-800: #6b4708;
+  --color-sun-900: #4d3306;
 
-  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue",
-    Arial, sans-serif;
-  --font-display: "Segoe UI Semibold", "Segoe UI", ui-sans-serif, system-ui,
-    sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
   --radius-xl: 1rem;
-  --shadow-soft: 0 18px 45px -30px rgba(23, 36, 30, 0.55);
+  --shadow-soft: 0 12px 30px -24px rgba(38, 52, 69, 0.4);
 }
 
 @layer base {
@@ -81,4 +85,77 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* --- Animasi opening / splash screen --- */
+@keyframes rt-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rt-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rt-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes rt-ring {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes rt-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-rt-logo {
+  animation: rt-logo-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-rt-name {
+  animation: rt-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+.animate-rt-tagline {
+  animation: rt-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1s both;
+}
+.animate-rt-ring {
+  animation: rt-ring 2.2s ease-out infinite;
+}
+.animate-rt-out {
+  animation: rt-fade-out 0.5s ease-in forwards;
+}
+.animate-rt-float {
+  animation: rt-float 4s ease-in-out infinite;
 }

@@ -1,6 +1,6 @@
 # RuangTumbuh
 
-Platform pelatihan website edukasi interaktif dan pengembangan diri untuk siswa **SMK Sunan Giri Menganti, Gresik**. Dibangun mengikuti `Rencana Pengembangan RuangTumbuh.md` dan `Modul_Pelatihan_Website_Edukasi.md`.
+Platform pengembangan diri terbuka untuk siapa saja — pelajar, mahasiswa, dan masyarakat umum. Membantu pengguna mengenali diri, mengembangkan potensi, berefleksi, dan memahami perkembangannya.
 
 Repositori ini merupakan penulisan ulang penuh (*rewrite*) berbasis **Next.js 16, React 19, Tailwind CSS 4, dan TypeScript** (versi HTML/CSS/JS awal diarsipkan secara terpisah pada branch `v1`).
 
@@ -61,9 +61,9 @@ Buka <http://localhost:3000>.
 
 | Peran | Email | Kata sandi |
 |---|---|---|
-| Admin | `admin@sunan-giri.sch.id` | `Admin#2026` |
-| Guru | `guru@sunan-giri.sch.id` | `Guru#2026` |
-| Siswa | `siswa1@sunan-giri.sch.id` | `Siswa#2026` |
+| Admin | `admin@ruangtumbuh.id` | `Admin#2026` |
+| Guru | `guru@ruangtumbuh.id` | `Guru#2026` |
+| Siswa | `siswa1@ruangtumbuh.id` | `Siswa#2026` |
 
 Siswa `siswa2` sampai `siswa6` memakai pola email yang sama.
 

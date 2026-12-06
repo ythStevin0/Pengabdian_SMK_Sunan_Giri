@@ -61,7 +61,7 @@ const markdownComponents: Components = {
   pre: ({ className, ...props }) => (
     <pre
       className={cn(
-        "mb-4 overflow-x-auto rounded-xl border border-line bg-[#eef3ec] p-4 text-sm dark:bg-[#23352a] [&_code]:bg-transparent [&_code]:p-0",
+        "mb-4 overflow-x-auto rounded-xl border border-line bg-[#f3eefe] p-4 text-sm dark:bg-[#2e2650] [&_code]:bg-transparent [&_code]:p-0",
         className,
       )}
       {...props}
@@ -70,7 +70,7 @@ const markdownComponents: Components = {
   code: ({ className, ...props }) => (
     <code
       className={cn(
-        "rounded bg-[#eef3ec] px-1.5 py-0.5 text-[0.9em] dark:bg-[#23352a]",
+        "rounded bg-[#f3eefe] px-1.5 py-0.5 text-[0.9em] dark:bg-[#2e2650]",
         className,
       )}
       {...props}
@@ -84,7 +84,7 @@ const markdownComponents: Components = {
   th: ({ className, ...props }) => (
     <th
       className={cn(
-        "border border-line bg-[#f0f5ee] px-3 py-2 text-left align-top font-semibold text-ink dark:bg-[#1d2d23] dark:text-leaf-50",
+        "border border-line bg-[#f3eefe] px-3 py-2 text-left align-top font-semibold text-ink dark:bg-[#2e2650] dark:text-leaf-50",
         className,
       )}
       {...props}

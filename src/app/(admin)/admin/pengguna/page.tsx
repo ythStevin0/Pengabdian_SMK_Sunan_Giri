@@ -49,7 +49,7 @@ export default async function AdminUsersPage({
               <Input id="name" name="name" placeholder="Nama siswa atau guru" required minLength={2} />
             </Field>
             <Field label="Email" htmlFor="email">
-              <Input id="email" name="email" type="email" placeholder="nama@sekolah.sch.id" required />
+              <Input id="email" name="email" type="email" placeholder="nama@email.com" required />
             </Field>
             <Field label="Kata sandi awal" htmlFor="password" hint="Minimal 8 karakter.">
               <Input
