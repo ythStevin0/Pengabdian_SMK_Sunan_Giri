@@ -12,7 +12,14 @@ import { listJournals } from "@/features/journal/queries";
 import { requireUser } from "@/lib/session";
 import { formatDateTime } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Jurnal" };
+export const metadata: Metadata = { title: "Ruang Refleksi" };
+
+const reflectionPrompts = [
+  "Apa hal baru yang saya pelajari tentang diri sendiri?",
+  "Apa kesulitan yang saya alami?",
+  "Apa hal yang sudah berhasil saya lakukan?",
+  "Apa yang ingin saya perbaiki ke depannya?",
+];
 
 const moodLabels: Record<string, string> = {
   senang: "Senang",
@@ -33,9 +40,9 @@ export default async function JournalPage({
     <div>
       <FlashMessage ok={messages.ok} error={messages.error} />
       <PageHeader
-        eyebrow="Refleksi pribadi"
-        title="Jurnal belajar"
-        description="Catat apa yang kamu pelajari, kendala yang muncul, dan langkah berikutnya. Jurnal hanya bisa dibaca olehmu."
+        eyebrow="Ruang refleksi"
+        title="Jurnal refleksi diri"
+        description="Catat pengalaman, pembelajaran, dan hal yang ingin kamu perbaiki. Jurnal hanya bisa dibaca olehmu."
         actions={
           <Badge tone="leaf">
             <ShieldCheck className="size-3.5" /> Dilindungi RLS
@@ -47,8 +54,18 @@ export default async function JournalPage({
         <Card className="h-fit p-5">
           <h2 className="font-display text-lg font-bold text-ink dark:text-leaf-50">Tulis refleksi</h2>
           <p className="mt-1 text-sm text-muted">
-            Minimal 20 karakter. Dapatkan 10 XP untuk maksimal 3 jurnal per hari.
+            Minimal 20 karakter. Tulis dengan jujur; tidak perlu sempurna.
           </p>
+          <div className="mt-3 rounded-xl bg-leaf-50/70 p-3 dark:bg-leaf-900/30">
+            <p className="text-xs font-semibold text-ink dark:text-leaf-50">
+              Bahan renungan
+            </p>
+            <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted">
+              {reflectionPrompts.map((prompt) => (
+                <li key={prompt}>{prompt}</li>
+              ))}
+            </ul>
+          </div>
           <form action={createJournal} className="mt-4 space-y-4">
             <Field label="Apa yang kamu pelajari hari ini?" htmlFor="body">
               <Textarea
@@ -124,8 +141,8 @@ export default async function JournalPage({
           <Card className="mt-5 flex items-start gap-3 bg-sun-50/70 p-4 dark:bg-sun-700/10">
             <Sparkles className="mt-0.5 size-5 shrink-0 text-sun-600" />
             <p className="text-sm text-muted">
-              Guru hanya melihat <strong>jumlah dan tanggal</strong> jurnal, bukan isinya.
-              Isi jurnal tetap menjadi ruang pribadimu.
+              Isi jurnal dilindungi aturan database. <strong>Admin pun tidak dapat
+              membaca isinya</strong>; hanya kamu yang bisa membuka catatan ini.
             </p>
           </Card>
         </div>

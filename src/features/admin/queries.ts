@@ -86,14 +86,12 @@ export async function listAllClasses() {
       code: classes.code,
       description: classes.description,
       academicYear: classes.academicYear,
-      teacherName: user.name,
       createdAt: classes.createdAt,
       studentCount: sql<number>`count(distinct ${enrollments.studentId})::int`,
     })
     .from(classes)
-    .leftJoin(user, eq(classes.teacherId, user.id))
     .leftJoin(enrollments, eq(enrollments.classId, classes.id))
-    .groupBy(classes.id, user.name)
+    .groupBy(classes.id)
     .orderBy(asc(classes.name));
 }
 

@@ -31,14 +31,14 @@ export default async function AssignmentsPage() {
       <PageHeader
         eyebrow="Karya & produk"
         title="Tugas"
-        description="Kumpulkan tautan karya atau ringkasan produk. Guru akan menilai dengan rubrik yang disepakati."
+        description="Kumpulkan tautan karya atau ringkasan produk. Admin akan menilai dengan rubrik yang disepakati."
       />
 
       {assignments.length === 0 ? (
         <EmptyState
           icon={<ClipboardList />}
           title="Belum ada tugas"
-          description="Tugas akan muncul setelah guru menambahkannya ke kelasmu."
+          description="Tugas akan muncul setelah admin menambahkannya ke kelasmu."
         />
       ) : (
         <div className="space-y-3">

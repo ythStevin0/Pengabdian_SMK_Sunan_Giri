@@ -22,7 +22,7 @@ export default function GlobalError({
           Halaman gagal dimuat
         </h1>
         <p className="mt-2 text-sm text-muted">
-          Coba muat ulang. Bila masalah berlanjut, hubungi guru atau admin sekolah.
+          Coba muat ulang. Bila masalah berlanjut, hubungi admin.
         </p>
         <Button className="mt-6" onClick={reset}>
           Coba lagi

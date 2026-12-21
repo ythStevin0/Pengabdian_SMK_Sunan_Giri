@@ -1,6 +1,7 @@
 "use client";
 
-import { Eye, EyeOff, Leaf, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -44,8 +45,7 @@ export function LoginForm({
     }
 
     const role = (data?.user as { role?: string } | undefined)?.role;
-    const defaultHome =
-      role === "admin" ? "/admin" : role === "guru" ? "/guru" : "/dashboard";
+    const defaultHome = role === "admin" ? "/admin" : "/dashboard";
 
     router.push(next ?? defaultHome);
     router.refresh();
@@ -63,14 +63,20 @@ export function LoginForm({
   return (
     <div>
       <div className="mb-7">
-        <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-leaf-600 text-white">
-          <Leaf className="size-6" />
+        <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-leaf-50">
+          <Image
+            src="/logo-mark.png"
+            alt="RuangTumbuh"
+            width={32}
+            height={32}
+            className="object-contain"
+          />
         </span>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-ink dark:text-leaf-50">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-ink dark:text-white">
           Selamat datang kembali
         </h1>
         <p className="mt-1.5 text-sm text-muted">
-          Masuk dengan akun yang diberikan guru atau admin sekolah.
+          Masuk untuk melanjutkan perjalanan bertumbuhmu.
         </p>
       </div>
 
@@ -83,7 +89,7 @@ export function LoginForm({
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="nama@sekolah.sch.id"
+            placeholder="nama@email.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
@@ -135,7 +141,7 @@ export function LoginForm({
       ) : null}
 
       <p className="mt-8 text-center text-sm text-muted">
-        Belum punya akun? Hubungi guru pendamping atau{" "}
+        Belum punya akun? Hubungi admin atau{" "}
         <Link href="/" className="font-semibold text-leaf-700 hover:underline dark:text-leaf-300">
           kembali ke beranda
         </Link>

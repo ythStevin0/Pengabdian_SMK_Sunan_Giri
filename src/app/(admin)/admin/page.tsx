@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import {
   Activity,
   BookOpen,
+  CalendarCheck,
   ClipboardCheck,
   FileSpreadsheet,
-  GraduationCap,
   Library,
   Users,
 } from "lucide-react";
@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Stat } from "@/components/ui/feedback";
+import { getActivityStats } from "@/features/activities/queries";
 import {
   getAdminOverview,
   listAllClasses,
@@ -26,10 +27,11 @@ export const metadata: Metadata = { title: "Ringkasan Admin" };
 
 export default async function AdminDashboardPage() {
   await requireRole(["admin"], "/admin");
-  const [overview, classes, recent] = await Promise.all([
+  const [overview, classes, recent, activityStats] = await Promise.all([
     getAdminOverview(),
     listAllClasses(),
     listRecentSubmissions(),
+    getActivityStats(),
   ]);
 
   return (
@@ -49,11 +51,16 @@ export default async function AdminDashboardPage() {
         <Stat
           label="Pengguna"
           value={overview.users}
-          hint={`${overview.roles.siswa ?? 0} siswa · ${overview.roles.guru ?? 0} guru · ${overview.roles.admin ?? 0} admin`}
+          hint={`${overview.roles.siswa ?? 0} siswa · ${overview.roles.admin ?? 0} admin`}
           icon={<Users />}
         />
-        <Stat label="Kelas" value={overview.classes} hint="Kelas pelatihan aktif" icon={<GraduationCap />} />
-        <Stat label="Materi" value={overview.materials} hint={`${overview.quizzes} kuis tersusun`} icon={<BookOpen />} />
+        <Stat
+          label="Kegiatan"
+          value={activityStats.total}
+          hint={`${activityStats.published} dipublikasikan · ${activityStats.draft} draft`}
+          icon={<CalendarCheck />}
+        />
+        <Stat label="Materi" value={overview.materials} hint="Tema ruang belajar" icon={<BookOpen />} />
         <Stat
           label="Menunggu nilai"
           value={overview.pending}
@@ -68,13 +75,13 @@ export default async function AdminDashboardPage() {
             href: "/admin/pengguna",
             icon: Users,
             title: "Kelola pengguna",
-            body: "Buat akun siswa/guru, atur peran, dan daftarkan siswa ke kelas.",
+            body: "Lihat akun terdaftar dan atur peran pengguna.",
           },
           {
-            href: "/admin/kelas",
-            icon: GraduationCap,
-            title: "Kelola kelas",
-            body: "Buat kelas baru dan pantau jumlah siswa serta guru pengampu.",
+            href: "/admin/presensi",
+            icon: CalendarCheck,
+            title: "Kelola presensi",
+            body: "Buat kegiatan, publikasikan presensi, dan lihat rekap kehadiran.",
           },
           {
             href: "/admin/materi",
@@ -117,20 +124,20 @@ export default async function AdminDashboardPage() {
                   key={classRow.id}
                   className="flex items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-2.5"
                 >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink dark:text-leaf-50">
-                      {classRow.name}
-                    </p>
-                    <p className="text-xs text-muted">
-                      {classRow.studentCount} siswa · {classRow.teacherName ?? "Belum ada guru"}
-                    </p>
-                  </div>
-                  <Link
-                    href={`/guru/kelas/${classRow.id}`}
-                    className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
-                  >
-                    Buka
-                  </Link>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-ink dark:text-leaf-50">
+                        {classRow.name}
+                      </p>
+                      <p className="text-xs text-muted">
+                        {classRow.studentCount} siswa
+                      </p>
+                    </div>
+                    <Link
+                      href={`/admin/kelas/${classRow.id}`}
+                      className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+                    >
+                      Buka
+                    </Link>
                 </div>
               ))
             )}

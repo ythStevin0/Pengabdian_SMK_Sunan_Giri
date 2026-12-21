@@ -10,7 +10,7 @@ function csvCell(value: unknown): string {
 
 export async function GET(request: Request) {
   const user = await getSessionUser();
-  if (!user || (user.role !== "guru" && user.role !== "admin")) {
+  if (!user || user.role !== "admin") {
     return NextResponse.json({ error: "Tidak berhak" }, { status: 401 });
   }
 
@@ -19,7 +19,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Kelas tidak valid" }, { status: 400 });
   }
 
-  const report = await getClassReport(classId, user.id, user.role === "admin");
+  const report = await getClassReport(classId);
   if (!report) {
     return NextResponse.json({ error: "Kelas tidak ditemukan" }, { status: 404 });
   }

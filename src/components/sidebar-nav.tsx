@@ -8,6 +8,7 @@ import {
   CalendarCheck,
   ClipboardCheck,
   ClipboardList,
+  Compass,
   FileSpreadsheet,
   GraduationCap,
   LayoutDashboard,
@@ -34,6 +35,7 @@ const ICONS = {
   users: Users,
   class: GraduationCap,
   library: Library,
+  compass: Compass,
 } satisfies Record<string, LucideIcon>;
 
 export type NavIcon = keyof typeof ICONS;

@@ -48,7 +48,7 @@ export default async function AttendancePage({
       <PageHeader
         eyebrow="Kehadiran"
         title="Presensi pertemuan"
-        description="Masukkan kode yang dibagikan guru saat pertemuan berlangsung. Kehadiran minimal 8 dari 10 pertemuan."
+        description="Masukkan kode yang dibagikan saat pertemuan berlangsung. Kehadiran minimal 8 dari 10 pertemuan."
         actions={
           <Badge tone="leaf">
             <CalendarCheck className="size-3.5" /> Hadir {present}/{meetings.length || 10}
@@ -74,18 +74,18 @@ export default async function AttendancePage({
               <form action={useAttendanceCode} className="flex flex-col gap-3 sm:flex-row sm:items-end">
                 <input type="hidden" name="meetingId" value={active.meetingId} />
                 <div className="flex-1">
-                  <Field label="Kode kehadiran" htmlFor="code" hint="Contoh: A7K2QX">
-                    <Input
-                      id="code"
-                      name="code"
-                      placeholder="Masukkan kode dari guru"
-                      required
-                      minLength={4}
-                      maxLength={12}
-                      autoComplete="off"
-                      className="uppercase tracking-[0.3em]"
-                    />
-                  </Field>
+                      <Field label="Kode kehadiran" htmlFor="code" hint="Contoh: A7K2QX">
+                        <Input
+                          id="code"
+                          name="code"
+                          placeholder="Masukkan kode presensi"
+                          required
+                          minLength={4}
+                          maxLength={12}
+                          autoComplete="off"
+                          className="uppercase tracking-[0.3em]"
+                        />
+                      </Field>
                 </div>
                 <Button type="submit" className="sm:mb-0.5">
                   <KeyRound /> Catat kehadiran
@@ -115,7 +115,7 @@ export default async function AttendancePage({
           <EmptyState
             icon={<CalendarCheck />}
             title="Belum ada pertemuan"
-            description="Daftar pertemuan akan muncul setelah guru menjadwalkannya."
+            description="Daftar pertemuan akan muncul setelah admin menjadwalkannya."
           />
         ) : (
           <Card className="overflow-hidden">
@@ -158,7 +158,7 @@ export default async function AttendancePage({
           </Card>
         )}
         <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted">
-          <ShieldCheck className="size-3.5" /> Presensi manual tetap dapat diisi guru bila
+          <ShieldCheck className="size-3.5" /> Presensi manual dapat diisi admin bila
           kode tidak sempat digunakan.
         </p>
       </div>

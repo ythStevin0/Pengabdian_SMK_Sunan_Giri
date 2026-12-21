@@ -42,7 +42,7 @@ export default async function QuizzesPage() {
         <EmptyState
           icon={<ClipboardCheck />}
           title="Belum ada kuis"
-          description="Kuis akan tersedia setelah guru menerbitkannya."
+          description="Kuis akan tersedia setelah admin menerbitkannya."
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
